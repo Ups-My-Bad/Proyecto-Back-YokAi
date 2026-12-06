@@ -1,5 +1,7 @@
-const express from 'express'
-const cors from 'cors',
+import express from 'express'; //usamos el import, segun la wiki de santi.
+import cors from 'cors';
+const express = require('express');
+const cors = require('cors');
 
 const app = express();
 app.use(express.json());
@@ -10,37 +12,51 @@ const Yokais = {
         nombre: 'Jibanyan',
         tribu: 'Guapa',
         rango: 'D',
-        comida: 'chocobarritas',
-        descripcion: 'Jibanyan es un yokai gato que lucha contra los camiones y es muy valiente.'
-    }
+        fechaAnadido: '03-12-2026',
+        animaximum: 'Patitas Furiosas',
+        numero: '093',
+        Altura: '0.70 m',
+        Lengendario: 'false',
     
+    }
 };
+
 app.get('/yokais', (req, res) => {
     res.json(Yokais);
 });
 
 app.get('/yokais/:yokai', (req, res) => {
-    const yokai = req.params.yokai;
-    res.json(Yokais[yokai]);
+    const Yokai = req.params.yokai;
+    res.json(Yokais[Yokai]);
 });
 
-app.post('/yokais', (req, res) => {
+app.post('/Yokais', (req, res) => {
     const nombre = req.body.nombre;
     const tribu = req.body.tribu;
     const rango = req.body.rango;
-    const comida = req.body.comida;
+    const fechaAnadido = req.body.fechaAnadido;
+    const animaximum = req.body.animaximum;
+    const numero = req.body.numero;
+    const Altura = req.body.Altura;
+    const Lengendario = req.body.Lengendario;
+
     
     Yokais[nombre] = {
         nombre: nombre,
         tribu:tribu,
         rango:rango,
-        comida:comida,
-        descripcion: req.body.descripcion
+        fechaAnadido:fechaAnadido,
+        animaximum:animaximum,
+        numero:numero,
+        Altura:Altura,
+        Lengendario:Lengendario,
+        
     };
     console.log(Yokais);
     res.status(201).json({message: 'Yokai agregado correctamente'});
-});
+}),
 
 app.listen(8080, () => {
     console.log('Servidor iniciado en el puerto 8080');
 });
+
