@@ -1,27 +1,30 @@
 {
   "name": "YokAi-backend",
-"version": "0.1",
-"description": "EL projecto de YokAi, ",
-"type" : "module",
-"scripts": {
-  "lint": "eslint .",
-  "lint:fix":"eslint . ---fix",
-  "start": "node src/app.js"
-},
-"author" : "Oscar Yi Matesanz y Mario Zubalez",
-"license": "San Valero y GPL-2.0-only",
-
+  "version": "0.1",
+  "description": "EL projecto de YokAi, ",
+  "type": "module",
+  "scripts": {
+    "lint": "eslint .",
+    "lint:fix": "eslint . ---fix",
+    "start": "node src/app.js"
+  },
+  "author": "Oscar Yi Matesanz y Mario Zubalez",
+  "license": "San Valero y GPL-2.0-only",
   "dependencies": {
-    "express": "4.21.2"
+    "cors": "^2.8.6",
+    "express": "4.21.2",
+    "knex": "^3.3.0",
+    "sqlite3": "^6.0.1"
   },
   "devDependencies": {
     "eslint": "6.0.0",
-    "eslint-config-standart": "14.1.1",
-    "eslintplugin-import":"2.22.1",
-    "eslint-puglin-node":"11.1.0",
-    "eslint-plugin-promise":"4.3.1",
-    "eslint-plugin-standard":"4.1.0"
+    "eslint-config-standard": "14.1.1",
+    "eslint-plugin-import": "2.22.1",
+    "eslint-plugin-node": "11.1.0",
+    "eslint-plugin-promise": "4.3.1",
+    "eslint-plugin-standard": "4.1.0"
+  },
+  "allowScripts": {
+    "sqlite3@6.0.1": true
   }
 }
-
-

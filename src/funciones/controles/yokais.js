@@ -1,4 +1,4 @@
-import * as yokaiService from '../service/yokais.js';
+import * as yokaiService from '../../servicio/yokai.js';
 
 export async function getYokais(req, res) {
     const rows = await yokaiService.getAll();

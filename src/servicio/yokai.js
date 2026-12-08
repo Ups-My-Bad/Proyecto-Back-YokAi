@@ -1,4 +1,4 @@
-import db from '../configuration/database.js';
+import db from '../config/db.js';
 
 export const getAll = () => db('Yokais').select('*');
 

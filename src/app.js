@@ -1,14 +1,17 @@
 import express from 'express';
 import cors from 'cors';
 import fs from 'fs';
-import db from './configuration/database.js';
-import yokaisRoute from './route/yokais.js';
+import db from './config/db.js';
+import yokaisRoute from './ruta/yokais.js';
 
 const app = express();
 app.use(express.json());
 app.use(cors());
 
-await db.raw(fs.readFileSync('./db.sql', 'utf8'));
+const seedSql = fs.readFileSync('./src/db.sql', 'utf8');
+for (const statement of seedSql.split(';').map(s => s.trim()).filter(Boolean)) {
+    await db.raw(statement);
+}
 
 app.use('/Yokais', yokaisRoute);
 

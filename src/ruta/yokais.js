@@ -5,7 +5,7 @@ import {
     createYokai,
     updateYokai,
     deleteYokai
-} from '../controller/yokais.js';
+} from '../funciones/controles/yokais.js';
 
 const router = Router();
 
