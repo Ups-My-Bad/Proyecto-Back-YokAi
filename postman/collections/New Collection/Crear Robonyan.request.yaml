@@ -1,0 +1,17 @@
+$kind: http-request
+url: http://localhost:8080/Yokais
+method: POST
+body:
+  type: json
+  content: |-
+    {
+      "Nombre": "Robonyan",
+      "Tribu": "Robusto",
+      "Rango": "A",
+      "FechaAnadido": "09-12-2026",
+      "Animaximum": "Puño Cohete",
+      "Numero": "204",
+      "Altura": "1.15 m",
+      "Legendario": false
+    }
+order: 2000
