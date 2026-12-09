@@ -1,0 +1,20 @@
+$kind: http-request
+name: http://localhost:8080/Yokais/Venocto
+description: ""
+url: http://localhost:8080/Yokais/Venocto
+method: PUT
+body:
+  type: json
+  content: |2
+    
+         {
+      "Nombre": "Venocto",
+      "Tribu": "Escurridizo",
+      "Rango": "S",
+      "FechaAnadido": "03-12-2026",
+      "Animaximum": "Furia del Dragón",
+      "Numero": "212",
+      "Altura": "1.50 m",
+      "Legendario": false
+    }
+order: 1000
