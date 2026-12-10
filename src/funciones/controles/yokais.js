@@ -1,5 +1,7 @@
 import * as yokaiService from '../../servicio/yokai.js';
 
+// Se añadió "contenido" 
+
 // Exprime los errores de las funciones async para que Express
 // responda con un 500 en vez de matar el proceso
 const manejarError = (fn) => (req, res) => {
@@ -24,7 +26,8 @@ export const getYokais = manejarError(async (req, res) => { //maneja la peticion
             Animaximum: row.Animaximum,
             Numero: row.Numero,
             Altura: row.Altura,
-            Legendario: String(row.Legendario)
+            Legendario: String(row.Legendario),
+            Cantidad: row.Numero
         };
     }
 
@@ -49,7 +52,8 @@ export const getYokai = manejarError(async (req, res) => { //maneja la peticion 
         Animaximum: row.Animaximum,
         Numero: row.Numero,
         Altura: row.Altura,
-        Legendario: String(row.Legendario)
+        Legendario: String(row.Legendario),
+        Cantidad: row.Numero
     });
 });
 
@@ -62,10 +66,17 @@ export const createYokai = manejarError(async (req, res) => { //maneja la petici
     const Numero = req.body.Numero;
     const Altura = req.body.Altura;
     const Legendario = String(req.body.Legendario);
+    const Cantidad = req.body.Numero;
 
     if (Nombre === undefined || Nombre === '') { //si el nombre es undefined o vacio, devuelve un error 400
         return res.status(400).json({
             error: 'El nombre es obligatorio'
+        });
+    }
+
+    if (Cantidad === undefined || Cantidad === '') { 
+        return res.status(400).json({
+            error: 'La cantidad es obligatoria'
         });
     }
 
@@ -84,7 +95,8 @@ export const createYokai = manejarError(async (req, res) => { //maneja la petici
         Animaximum: Animaximum,
         Numero: Numero,
         Altura: Altura,
-        Legendario: Legendario
+        Legendario: Legendario,
+        Cantidad: Cantidad
     };
 
     await yokaiService.create(nuevoYokai); //inserta el nuevo yokai en la base de datos
@@ -109,10 +121,17 @@ export const updateYokai = manejarError(async (req, res) => { //maneja la petici
     const Numero = req.body.Numero;
     const Altura = req.body.Altura;
     const Legendario = String(req.body.Legendario);
+    const Cantidad = req.body.Numero;
 
     if (Nombre === undefined || Nombre === '') { //si el nombre es undefined o vacio, devuelve un error 400
         return res.status(400).json({
             error: 'El nombre es obligatorio'
+        });
+    }
+
+    if (Cantidad === undefined || Cantidad === '') { 
+        return res.status(400).json({
+            error: 'La cantidad es obligatoria'
         });
     }
 
@@ -134,7 +153,8 @@ export const updateYokai = manejarError(async (req, res) => { //maneja la petici
         Animaximum: Animaximum,
         Numero: Numero,
         Altura: Altura,
-        Legendario: Legendario
+        Legendario: Legendario,
+        Cantidad: Cantidad
     };
 
     await yokaiService.updateByName(Yokai, yokaiActualizado); //actualiza el yokai con los datos del cuerpo de la peticion
