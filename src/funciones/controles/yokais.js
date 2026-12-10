@@ -1,5 +1,7 @@
 import * as yokaiService from '../../servicio/yokai.js';
 
+// Se añadió "contenido" 
+
 // Exprime los errores de las funciones async para que Express
 // responda con un 500 en vez de matar el proceso
 const manejarError = (fn) => (req, res) => {
