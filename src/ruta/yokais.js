@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import {//importa las funciones de control de yokais
+import {    //importa las funciones de control de yokais
     getYokais,
     getYokai,
     createYokai,
