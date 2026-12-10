@@ -15,6 +15,7 @@ body:
       "Animaximum": "Furia del Dragón",
       "Numero": "212",
       "Altura": "1.50 m",
-      "Legendario": false
+      "Legendario": false,
+      "Habilidad": "Incognito"
     }
 order: 1000

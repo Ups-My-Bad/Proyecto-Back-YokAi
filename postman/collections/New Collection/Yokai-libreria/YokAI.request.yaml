@@ -1,4 +1,7 @@
 $kind: http-request
 url: http://localhost:8080/Yokais
-method: GET
+method: POST
+body:
+  type: formdata
+  content: []
 order: 2000
