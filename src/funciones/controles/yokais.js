@@ -24,7 +24,8 @@ export const getYokais = manejarError(async (req, res) => { //maneja la peticion
             Animaximum: row.Animaximum,
             Numero: row.Numero,
             Altura: row.Altura,
-            Legendario: String(row.Legendario)
+            Legendario: String(row.Legendario),
+            Habilidad: row.Habilidad
         };
     }
 
@@ -49,7 +50,8 @@ export const getYokai = manejarError(async (req, res) => { //maneja la peticion 
         Animaximum: row.Animaximum,
         Numero: row.Numero,
         Altura: row.Altura,
-        Legendario: String(row.Legendario)
+        Legendario: String(row.Legendario),
+        Habilidad:row.Habilidad
     });
 });
 
@@ -62,6 +64,7 @@ export const createYokai = manejarError(async (req, res) => { //maneja la petici
     const Numero = req.body.Numero;
     const Altura = req.body.Altura;
     const Legendario = String(req.body.Legendario);
+    const Habilidad = req.boyd.Habilidad;
 
     if (Nombre === undefined || Nombre === '') { //si el nombre es undefined o vacio, devuelve un error 400
         return res.status(400).json({
@@ -84,7 +87,8 @@ export const createYokai = manejarError(async (req, res) => { //maneja la petici
         Animaximum: Animaximum,
         Numero: Numero,
         Altura: Altura,
-        Legendario: Legendario
+        Legendario: Legendario,
+        Habilidad: Habilidad,
     };
 
     await yokaiService.create(nuevoYokai); //inserta el nuevo yokai en la base de datos
@@ -109,6 +113,7 @@ export const updateYokai = manejarError(async (req, res) => { //maneja la petici
     const Numero = req.body.Numero;
     const Altura = req.body.Altura;
     const Legendario = String(req.body.Legendario);
+    const Habilidad =req.body.Habilidad;
 
     if (Nombre === undefined || Nombre === '') { //si el nombre es undefined o vacio, devuelve un error 400
         return res.status(400).json({
@@ -134,7 +139,8 @@ export const updateYokai = manejarError(async (req, res) => { //maneja la petici
         Animaximum: Animaximum,
         Numero: Numero,
         Altura: Altura,
-        Legendario: Legendario
+        Legendario: Legendario,
+        Habilidad: Habilidad
     };
 
     await yokaiService.updateByName(Yokai, yokaiActualizado); //actualiza el yokai con los datos del cuerpo de la peticion
